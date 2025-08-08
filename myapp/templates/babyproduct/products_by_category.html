@@ -1,0 +1,43 @@
+{% extends 'babyproduct/base.html' %}
+{% block content %}
+<div class="container py-5">
+  <h3>Products > {{ category.name }}</h3>
+  <div class="row row-cols-1 row-cols-md-3 g-4">
+    {% for item in page_obj %}
+    <div class="col">
+      <div class="card h-100">
+        {% if item.is_new %}
+        <div class="card-header bg-info text-white">NEW</div>
+        {% endif %}
+        <img src="{{ item.image.url }}" class="card-img-top" alt="{{ item.title }}">
+        <div class="card-body">
+          <h5 class="card-title">{{ item.title }}</h5>
+          <p>
+            {% for i in "12345"|slice:":item.rating" %}
+              <i class="bi bi-star-fill text-warning"></i>
+            {% endfor %}
+          </p>
+          <p class="text-muted"><del>MRP ₹{{ item.mrp }}</del></p>
+          <p><strong>Price ₹{{ item.price }}</strong></p>
+          <a href="{% url 'add_to_cart' item.id %}" class="btn btn-info text-white">Buy</a>
+        </div>
+      </div>
+    </div>
+    {% endfor %}
+  </div>
+
+  <div class="mt-4">
+    <nav>
+      <ul class="pagination justify-content-center">
+        {% if page_obj.has_previous %}
+          <li class="page-item"><a class="page-link" href="?page={{ page_obj.previous_page_number }}">Previous</a></li>
+        {% endif %}
+        <li class="page-item active"><span class="page-link">{{ page_obj.number }}</span></li>
+        {% if page_obj.has_next %}
+          <li class="page-item"><a class="page-link" href="?page={{ page_obj.next_page_number }}">Next</a></li>
+        {% endif %}
+      </ul>
+    </nav>
+  </div>
+</div>
+{% endblock %}
